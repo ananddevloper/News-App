@@ -1,45 +1,37 @@
 import 'dart:convert';
-
 import 'package:flutter/material.dart';
 import 'package:http/http.dart';
 import 'package:news_app/screen/news_details.dart';
 
 class NewsApp extends StatefulWidget {
   const NewsApp({super.key});
-
   @override
   State<NewsApp> createState() => _NewsAppState();
 }
 
 class _NewsAppState extends State<NewsApp> {
+
   List<Map<String, dynamic>> articals = [];
   List<Map<String, dynamic>> entertainmentData = [];
   List<Map<String, dynamic>> generalData = [];
   List<Map<String, dynamic>> healtData = [];
-  List<Map<String, dynamic>> scienceDta = [];
+  List<Map<String, dynamic>> scienceData = [];
   List<Map<String, dynamic>> sportsData = [];
   List<Map<String, dynamic>> tecnologyData = [];
 
   Future<List<Map<String, dynamic>>> fatchNewsData(String category) async {
-    Uri uri = Uri.parse(
-      'https://newsapi.org/v2/top-headlines?country=us&category=$category&apiKey=ecda3f96bffd4808b477565fd0fb2d23',
-    );
+    Uri uri = Uri.parse('https://newsapi.org/v2/top-headlines?country=us&category=$category&apiKey=ecda3f96bffd4808b477565fd0fb2d23');
+
     print(uri.toString());
-
     Response response = await get(uri);
-
     Map data = jsonDecode(response.body);
-
     List articalList = data['articles'];
-
     print(articalList);
-
-    return articalList.map((e) => e as Map<String, dynamic>).toList();
+    return articalList.map((e) => e as Map<String, dynamic>).toList();    
   }
 
   @override
   void initState() {
-    // TODO: implement initState
     fetchAllCategoryNews();
     super.initState();
   }
@@ -53,18 +45,15 @@ class _NewsAppState extends State<NewsApp> {
    List<Map<String,dynamic>> sports = await fatchNewsData("sports");
    List<Map<String,dynamic>> technology = await fatchNewsData("technology");
 
-   // set list 
    articals = busniuess;
    entertainmentData = entertainment;
    generalData = general;
    healtData = health;
-   scienceDta = science;
+   scienceData = science;
    sportsData = sports;
    tecnologyData = technology;
 
-   setState(() {
-     
-   });
+   setState(() {});
   }
 
   String formatDate(String isoDate) {
@@ -122,7 +111,7 @@ class _NewsAppState extends State<NewsApp> {
             getBuildNewsList(entertainmentData),
             getBuildNewsList(generalData),
             getBuildNewsList(healtData),
-            getBuildNewsList(scienceDta),
+            getBuildNewsList(scienceData),
             getBuildNewsList(sportsData),
             getBuildNewsList(tecnologyData),
           ],
@@ -174,7 +163,7 @@ class _NewsAppState extends State<NewsApp> {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           ClipRRect(
-            borderRadius: BorderRadiusGeometry.circular(18),
+            borderRadius: BorderRadius.circular(18),
             child: Image.network(
               image ??
                   'https://reactjsexample.com/content/images/2021/11/Snipaste_2021-11-28_13-55-49.jpg',
@@ -215,4 +204,9 @@ class _NewsAppState extends State<NewsApp> {
       ),
     );
   }
+
+
+   void getStyle (){
+
+   }
 }

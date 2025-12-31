@@ -4,11 +4,8 @@ import 'package:icons_plus/icons_plus.dart';
 class NewsDetails extends StatefulWidget {
   const NewsDetails({super.key, required this.fullDetails});
   final Map<String, dynamic> fullDetails;
-
   @override
   State<NewsDetails> createState() => _NewsDetailsState();
-
-
 }
 
 class _NewsDetailsState extends State<NewsDetails> {
@@ -31,7 +28,7 @@ class _NewsDetailsState extends State<NewsDetails> {
             Text('2 Min Read'),
             SizedBox(height: 8),
             ClipRRect(
-              borderRadius: BorderRadiusGeometry.circular(18),
+              borderRadius: BorderRadius.circular(18),
               child: Image.network(
                 widget.fullDetails['urlToImage'],
                 width: double.infinity,
